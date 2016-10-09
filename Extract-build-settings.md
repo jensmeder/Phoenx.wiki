@@ -1,5 +1,3 @@
-# Extract build settings
-
 Phoenx can extract all build settings of any `xcodeproj` file into separate `xcconfig` files per target. These files can then be used to setup the project to only use `xcconfig` files for build settings.
 
 ```
