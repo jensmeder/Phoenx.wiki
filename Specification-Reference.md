@@ -40,13 +40,13 @@ Phoenx::Project.new do |spec|
 
 
 	# List of files and file patterns
-	# which are added to the project but not copied into the application bundle
+	# which are added to the project but not copied into the bundle
 	spec.support_files = []
 
 
 	# When true, changes are avoided when regenerating the project file which is 
 	# useful when tracking it under version control.
- 	# When you see a "Generated duplicate UUIDs" warning after enabling this option, 
+ 	# When you see a "Generated duplicate UUIDs" warning, 
  	# please create a bug report at https://github.com/jensmeder/Phoenx/issues.
 	spec.deterministic_project = false
 
@@ -55,14 +55,17 @@ Phoenx::Project.new do |spec|
 	#
 	# Parameters:
 	# 	name: 		Name of the target
-	#	type: 		Type of the target. Right now only `:framework` and `:application` are supported
-	# 	platform:	Platform that is supported by the target. Can be `:ios` or `:osx`
+	#	type: 		Type of the target. 
+	#				Right now only `:framework` and `:application` are supported
+	# 	platform:	Platform that is supported by the target. 
+	#				Can be `:ios` or `:osx`
 	#	version:	Platform version that is supported by the target. E.g. `'9.0'`
 	spec.target "name", :type, :platform, 'version' do |target|
 
 		# List of files and file patterns
-		# which are added to the target as source files (e.g. Objective C (`.h`, `.m`) and Swift files)
-		# and therefore compiled when building the targfet
+		# which are added to the target as source files
+		# and therefore compiled when building the target
+		# e.g. Objective C (`.h`, `.m`) and Swift files
 		target.sources = []
 
 		# List of files and file patterns
@@ -71,7 +74,7 @@ Phoenx::Project.new do |spec|
 		target.resources = []
 
 		# List of files and file patterns
-		# which are added to the project but not copied into the application bundle
+		# which are added to the project but not copied into the bundle
 		target.support_files = []
 
 
@@ -102,14 +105,16 @@ Phoenx::Project.new do |spec|
 		target.dependencies "name", true, "path/to/project.xcodeproj"
 
 
-		# List of scripts which are executed before building the application/framework
+		# List of scripts 
+		# which are executed before building the application/framework
 		#
 		# Parameters:
 		#	name: The name that is shown when executing the script
 		#	code: The script code which is executed 
 		target.pre_build_scripts = [{:name => "name", :script => "code"}]
 
-		# List of scripts which are executed after building the application/framework
+		# List of scripts 
+		# which are executed after building the application/framework
 		#
 		# Parameters:
 		#	name: The name that is shown when executing the script
@@ -166,10 +171,12 @@ Phoenx::Project.new do |spec|
 		# 	name: 		Name of the scheme
 		target.scheme "name" do |scheme|
 
-			# The name of the configuration used when archiving the application/framework
+			# The name of the configuration 
+			# used when archiving the application/framework
 			scheme.archive_configuration = "configuration_name"
 
-			# The name of the configuration used when running the application/framework
+			# The name of the configuration 
+			# used when running the application/framework
 			scheme.launch_configuration = "configuration_name"
 
 		end
