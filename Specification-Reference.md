@@ -15,7 +15,9 @@ Phoenx::Project.new do |spec|
 	spec.project_name = ""
 
 
-	# Add additional configurations. "Debug" and "Release" are created by default.
+	# Add additional configurations. 
+	#
+	# "Debug" and "Release" are created by default.
 	# 
 	# Parameters:
 	#	name: Name of the configuration
@@ -59,7 +61,7 @@ Phoenx::Project.new do |spec|
 	#				Right now only `:framework` and `:application` are supported
 	# 	platform:	Platform that is supported by the target. 
 	#				Can be `:ios` or `:osx`
-	#	version:	Platform version that is supported by the target. E.g. `'9.0'`
+	#	version:	Platform version that is supported by the target. E.g. `9.0`
 	spec.target "name", :type, :platform, 'version' do |target|
 
 		# List of files and file patterns
